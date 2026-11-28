@@ -3,6 +3,7 @@ import cors from "cors";
 
 import authRouter from "./modules/auth/auth.route";
 import { globalErrorHandler } from "./middleware/error.middleware";
+import eventRouter from "./modules/event/event.route";
 
 const app = express();
 
@@ -18,7 +19,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1/auth", authRouter);
 
-// Global error handler must be last
+app.use("/api/v1/events", eventRouter);
 app.use(globalErrorHandler);
 
 export default app;
