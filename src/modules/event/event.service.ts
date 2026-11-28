@@ -212,7 +212,39 @@ const updateEvent = async (
   return updatedEvent;
 };
 
+// Delete Event
+const deleteEvent = async (
+  id: number,
+  organizerId: number,
+): Promise<void> => {
+  // Check event existence and ownership.
+  await getEventForUpdate(id, organizerId);
+
+  // Check whether the event has confirmed bookings.
+  const bookingResult = await pool.query(
+    `SELECT id
+     FROM bookings
+     WHERE event_id = $1
+       AND status = 'confirmed'
+     LIMIT 1`,
+    [id],
+  );
+
+  if (bookingResult.rows.length > 0) {
+    throw new AppError(
+      400,
+      "Cannot delete event with confirmed bookings",
+    );
+  }
+
+  // Delete the event.
+  await pool.query(
+    `DELETE FROM events
+     WHERE id = $1`,
+    [id],
+  );
+};
 
 export const eventService = {
-  createEvent,getAllEvents,getSingleEvent,updateEvent
+  createEvent,getAllEvents,getSingleEvent,updateEvent,deleteEvent
 };

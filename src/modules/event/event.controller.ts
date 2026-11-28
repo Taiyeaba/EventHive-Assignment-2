@@ -92,6 +92,31 @@ const updateEvent: RequestHandler = async (req, res, next) => {
   }
 };
 
+// DELETE EVENT
+const deleteEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "Authentication required");
+    }
+
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError(400, "Invalid event ID");
+    }
+
+    await eventService.deleteEvent(id, req.user.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Event deleted successfully",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const eventController = {
-  createEvent,getAllEvents,getSingleEvent,updateEvent
+  createEvent,getAllEvents,getSingleEvent,updateEvent,deleteEvent
 };
