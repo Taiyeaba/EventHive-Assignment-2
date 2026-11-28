@@ -11,6 +11,12 @@ eventRouter.post(
   authMiddleware.authorizedRoles("organizer"),
   eventController.createEvent,
 );
+// Get All Events - Public
 eventRouter.get("/", eventController.getAllEvents);
+
+// Get Single Event - Public
+eventRouter.get("/:id", eventController.getSingleEvent);
+
+
 
 export default eventRouter;

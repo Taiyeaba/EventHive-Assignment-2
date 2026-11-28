@@ -24,3 +24,11 @@ export interface IEvent {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface IEventDetails extends IEvent {
+  organizer: {
+    id: number;
+    name: string;
+    email: string;
+  };
+}

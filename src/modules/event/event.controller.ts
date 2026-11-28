@@ -43,6 +43,26 @@ const getAllEvents: RequestHandler = async (req, res, next) => {
   }
 };
 
+const getSingleEvent: RequestHandler = async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError(400, "Invalid event ID");
+    }
+
+    const result = await eventService.getSingleEvent(id);
+
+    res.status(200).json({
+      success: true,
+      message: "Event retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const eventController = {
-  createEvent,getAllEvents
+  createEvent,getAllEvents,getSingleEvent
 };

@@ -5,6 +5,7 @@ import AppError from "../../utils/AppError";
 import type {
   ICreateEventPayload,
   IEvent,
+  IEventDetails,
 } from "./event.interface";
 
 const createEvent = async (
@@ -78,6 +79,32 @@ const getAllEvents = async (search?: string): Promise<IEvent[]> => {
 };
 
 
+const getSingleEvent = async (
+  id: number,
+): Promise<IEventDetails> => {
+  const result = await pool.query<IEventDetails>(
+    `SELECT
+      events.*,
+      json_build_object(
+        'id', users.id,
+        'name', users.name,
+        'email', users.email
+      ) AS organizer
+     FROM events
+     JOIN users ON events.organizer_id = users.id
+     WHERE events.id = $1`,
+    [id],
+  );
+
+  const event = result.rows[0];
+
+  if (!event) {
+    throw new AppError(404, "Event not found");
+  }
+
+  return event;
+};
+
 export const eventService = {
-  createEvent,getAllEvents
+  createEvent,getAllEvents,getSingleEvent
 };
