@@ -25,4 +25,6 @@ export interface IPublicUser {
   name: string;
   email: string;
   role: UserRole;
+  created_at: Date;
+  updated_at: Date;
 }

@@ -21,7 +21,7 @@ const login: RequestHandler = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "User Logged in Successfully",
+      message: "Login Successfully",
       data: result,
     });
   } catch (error) {

@@ -12,7 +12,7 @@ const verifyToken: RequestHandler = (req, res, next) => {
       throw new AppError(401, "Access Denied! Token not found");
     }
 
-    // Accept Bearer token or raw token
+    
     const token = authHeader.startsWith("Bearer ")
       ? authHeader.slice(7).trim()
       : authHeader.trim();

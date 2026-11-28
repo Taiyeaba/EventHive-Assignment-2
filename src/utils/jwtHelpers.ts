@@ -1,3 +1,4 @@
+
 import jwt from "jsonwebtoken";
 import config from "../config";
 
@@ -11,9 +12,13 @@ const generateToken = (payload: TokenPayload): string => {
     throw new Error("JWT_SECRET is not configured");
   }
 
+  if (!config.jwt_expires_in) {
+    throw new Error("JWT_EXPIRES_IN is not configured");
+  }
+
   return jwt.sign(payload, config.jwt_secret, {
-    expiresIn: "1d",
-  });
+  expiresIn: config.jwt_expires_in as `${number}${"d" | "h" | "m" | "s"}`,
+});
 };
 
 const verifyToken = (token: string) => {

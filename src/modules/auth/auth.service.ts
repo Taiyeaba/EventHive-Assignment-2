@@ -44,13 +44,12 @@ const signup = async (
   try {
 
 
-   const result = await pool.query<IPublicUser>(
+  const result = await pool.query<IPublicUser>(
   `INSERT INTO users (name, email, password, role)
    VALUES ($1, $2, $3, $4)
-   RETURNING id, name, email, role`,
+   RETURNING id, name, email, role, created_at, updated_at`,
   [name, email, hashedPassword, userRole],
 );
-
 const newUser = result.rows[0];
 
 if (!newUser) {
