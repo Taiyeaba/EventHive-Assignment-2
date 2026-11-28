@@ -1,0 +1,28 @@
+export type UserRole = "attendee" | "organizer";
+
+export interface ISignupPayload {
+  name: string;
+  email: string;
+  password: string;
+  role?: UserRole;
+}
+
+export interface ILoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface IUser {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+  password: string;
+}
+
+export interface IPublicUser {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+}
