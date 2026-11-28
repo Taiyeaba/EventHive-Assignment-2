@@ -61,6 +61,23 @@ const createEvent = async (
   return newEvent;
 };
 
+const getAllEvents = async (search?: string): Promise<IEvent[]> => {
+  const searchTerm = search ? `%${search}%` : null;
+
+  const result = await pool.query<IEvent>(
+    `SELECT *
+     FROM events
+     WHERE ($1::text IS NULL
+       OR title ILIKE $1
+       OR description ILIKE $1)
+     ORDER BY created_at DESC`,
+    [searchTerm],
+  );
+
+  return result.rows;
+};
+
+
 export const eventService = {
-  createEvent,
+  createEvent,getAllEvents
 };
