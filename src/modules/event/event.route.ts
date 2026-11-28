@@ -17,6 +17,12 @@ eventRouter.get("/", eventController.getAllEvents);
 // Get Single Event - Public
 eventRouter.get("/:id", eventController.getSingleEvent);
 
-
+// Update an event (Organizer only).
+eventRouter.patch(
+  "/:id",
+  authMiddleware.verifyToken,
+  authMiddleware.authorizedRoles("organizer"),
+  eventController.updateEvent,
+);
 
 export default eventRouter;

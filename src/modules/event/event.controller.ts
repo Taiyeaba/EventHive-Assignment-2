@@ -63,6 +63,35 @@ const getSingleEvent: RequestHandler = async (req, res, next) => {
   }
 };
 
+// Update
+const updateEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "Authentication required");
+    }
+
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError(400, "Invalid event ID");
+    }
+
+    const result = await eventService.updateEvent(
+      id,
+      req.user.id,
+      req.body,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Event updated successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const eventController = {
-  createEvent,getAllEvents,getSingleEvent
+  createEvent,getAllEvents,getSingleEvent,updateEvent
 };
