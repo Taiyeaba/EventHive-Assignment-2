@@ -106,7 +106,6 @@ const getSingleEvent = async (
   return event;
 };
 
-// This function only checks event existence and ownership; it does not update the event.
 const getEventForUpdate = async (id: number, organizerId: number) => {
   const result = await pool.query<IEvent>(
     `SELECT *
@@ -128,8 +127,6 @@ const getEventForUpdate = async (id: number, organizerId: number) => {
   return event;
 };
 
-
-// Update an event after verifying its existence and ownership.
 const updateEvent = async (
   id: number,
   organizerId: number,
