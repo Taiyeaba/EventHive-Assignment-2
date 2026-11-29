@@ -19,4 +19,12 @@ bookingRouter.get(
   bookingController.getMyBookings,
 );
 
+
+bookingRouter.patch(
+  "/:id/cancel",
+  authMiddleware.verifyToken,
+  bookingController.cancelBooking,
+);
+
+
 export default bookingRouter;

@@ -46,6 +46,35 @@ const getMyBookings: RequestHandler = async (req, res, next) => {
 };
 
 
+ // CANCEL BOOKING
+const cancelBooking: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "Authentication required");
+    }
+
+    const bookingId = Number(req.params.id);
+
+    if (!Number.isInteger(bookingId) || bookingId <= 0) {
+      throw new AppError(400, "Invalid booking ID");
+    }
+
+    const result = await bookingService.cancelBooking(
+      bookingId,
+      req.user.id,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Booking cancelled successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 export const bookingController = {
-  createBooking,getMyBookings
+  createBooking,getMyBookings,cancelBooking
 };
