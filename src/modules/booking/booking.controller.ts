@@ -17,7 +17,7 @@ const createBooking: RequestHandler = async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: "Booking created successfully",
+      message: "Tickets booked successfully",
       data: result,
     });
   } catch (error) {
