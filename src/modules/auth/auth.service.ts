@@ -108,13 +108,17 @@ const login = async (payload: ILoginPayload) => {
     role: user.role,
   });
 
-  // Remove password before returning user
-  const { password: _password, ...safeUser } = user;
+ return {
+  user: {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  },
+  token,
+};
 
-  return {
-    user: safeUser,
-    token,
-  };
+
 };
 
 export const authService = {

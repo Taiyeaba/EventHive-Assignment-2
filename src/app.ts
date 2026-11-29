@@ -19,9 +19,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
-
 app.use("/api/v1/events", eventRouter);
-app.use(globalErrorHandler);
 app.use("/api/v1/bookings", bookingRouter);
 
+
+app.use(globalErrorHandler);
 export default app;

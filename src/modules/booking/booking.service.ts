@@ -33,6 +33,8 @@ const createBooking = async (
     );
 
     const event = eventResult.rows[0];
+    //console.log("Logged in User ID:", attendeeId);
+    //console.log("Event Organizer ID:", event.organizer_id);
 
     if (!event) {
       throw new AppError(404, "Event not found");
@@ -85,15 +87,18 @@ const createBooking = async (
       ],
     );
 
-    await client.query("COMMIT");
+   const booking = bookingResult.rows[0];
 
-    const booking = bookingResult.rows[0];
+if (!booking) {
+  throw new AppError(500, "Booking creation failed");
+}
 
-    if (!booking) {
-      throw new AppError(500, "Booking creation failed");
-    }
+await client.query("COMMIT");
 
-    return booking;
+return booking;
+
+
+
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;
@@ -141,7 +146,36 @@ const cancelBooking = async (
   try {
     await client.query("BEGIN");
 
-    // 1. Find booking and lock row
+    // 1. Find booking without locking
+    const initialBookingResult = await client.query<IBooking>(
+      `SELECT *
+       FROM bookings
+       WHERE id = $1`,
+      [bookingId],
+    );
+
+    const initialBooking = initialBookingResult.rows[0];
+
+    if (!initialBooking) {
+      throw new AppError(404, "Booking not found");
+    }
+
+    // 2. Lock event first
+    const eventResult = await client.query(
+      `SELECT *
+       FROM events
+       WHERE id = $1
+       FOR UPDATE`,
+      [initialBooking.event_id],
+    );
+
+    const event = eventResult.rows[0];
+
+    if (!event) {
+      throw new AppError(404, "Event not found");
+    }
+
+    // 3. Lock booking second
     const bookingResult = await client.query<IBooking>(
       `SELECT *
        FROM bookings
@@ -156,37 +190,28 @@ const cancelBooking = async (
       throw new AppError(404, "Booking not found");
     }
 
-    // 2. Check ownership
+    // 4. Check ownership
     if (Number(booking.attendee_id) !== attendeeId) {
-      throw new AppError(403, "You are not allowed to cancel this booking");
+      throw new AppError(
+        403,
+        "You are not allowed to cancel this booking",
+      );
     }
 
-    // 3. Check booking status
+    // 5. Check booking status
     if (booking.status === "cancelled") {
       throw new AppError(409, "Booking already cancelled");
     }
 
-    // 4. Find event and lock row
-    const eventResult = await client.query(
-      `SELECT *
-       FROM events
-       WHERE id = $1
-       FOR UPDATE`,
-      [booking.event_id],
-    );
-
-    const event = eventResult.rows[0];
-
-    if (!event) {
-      throw new AppError(404, "Event not found");
-    }
-
-    // 5. Check event date
+    // 6. Check event date
     if (new Date(event.date).getTime() <= Date.now()) {
-      throw new AppError(400, "Cannot cancel booking after event has passed");
+      throw new AppError(
+        400,
+        "Cannot cancel booking after event has passed",
+      );
     }
 
-    // 6. Update booking status
+    // 7. Update booking status
     const updatedResult = await client.query<IBooking>(
       `UPDATE bookings
        SET status = 'cancelled',
@@ -202,7 +227,7 @@ const cancelBooking = async (
       throw new AppError(500, "Booking cancellation failed");
     }
 
-    // 7. Restore available seats
+    // 8. Restore available seats
     await client.query(
       `UPDATE events
        SET available_seats = available_seats + $1,
@@ -211,9 +236,11 @@ const cancelBooking = async (
       [booking.tickets_booked, booking.event_id],
     );
 
+    // 9. Commit transaction
     await client.query("COMMIT");
 
     return updatedBooking;
+
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;

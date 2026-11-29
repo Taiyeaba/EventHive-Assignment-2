@@ -7,7 +7,7 @@ const signup: RequestHandler = async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: "User Registered Successfully",
+      message: "User registered successfully",
       data: result,
     });
   } catch (error) {
@@ -21,7 +21,7 @@ const login: RequestHandler = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "Login Successfully",
+      message: "Login successful",
       data: result,
     });
   } catch (error) {
