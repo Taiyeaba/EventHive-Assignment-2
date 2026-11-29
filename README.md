@@ -137,16 +137,16 @@ http://localhost:4000/api/v1
 #### 1. Register User
 
 - **Method:** POST
-- **Endpoint:** `/auth/signup`
+- **Endpoint:** `http://localhost:4000/api/v1/auth/signup`
 - **Access:** Public
 
 Request Body:
 
 ```json
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123",
+  "name": "Nusrat Jahan",
+  "email": "nusrat2026@eventhive.com",
+  "password": "NusratPass123",
   "role": "attendee"
 }
 ```
@@ -160,12 +160,12 @@ Success Response: `201 Created`
   "success": true,
   "message": "User registered successfully",
   "data": {
-    "id": 1,
-    "name": "John Doe",
-    "email": "john@example.com",
+    "id": 7,
+    "name": "Nusrat Jahan",
+    "email": "nusrat2026@eventhive.com",
     "role": "attendee",
-    "created_at": "2026-01-01T10:00:00.000Z",
-    "updated_at": "2026-01-01T10:00:00.000Z"
+    "created_at": "2026-11-29T13:00:55.123Z",
+    "updated_at": "2026-11-29T13:00:55.123Z"
   }
 }
 ```
@@ -173,15 +173,17 @@ Success Response: `201 Created`
 #### 2. Login User
 
 - **Method:** POST
-- **Endpoint:** `/auth/login`
+- **Endpoint:** `http://localhost:4000/api/v1/auth/login`
 - **Access:** Public
 
 Request Body:
 
 ```json
 {
-  "email": "john@example.com",
-  "password": "password123"
+
+  "email": "nusrat2026@eventhive.com",
+  "password": "NusratPass123"
+
 }
 ```
 
@@ -192,13 +194,13 @@ Success Response: `200 OK`
   "success": true,
   "message": "Login successful",
   "data": {
-    "token": "JWT_TOKEN",
     "user": {
-      "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com",
+      "id": 7,
+      "name": "Nusrat Jahan",
+      "email": "nusrat2026@eventhive.com",
       "role": "attendee"
-    }
+    },
+    "token": "my-token"
   }
 }
 ```
@@ -210,7 +212,7 @@ Success Response: `200 OK`
 #### 3. Create Event
 
 - **Method:** POST
-- **Endpoint:** `/events`
+- **Endpoint:** `http://localhost:4000/api/v1/events`
 - **Access:** Organizer only
 
 Request Header:
@@ -223,13 +225,13 @@ Request Body:
 
 ```json
 {
-  "title": "React Developer Meetup",
-  "description": "A meetup for React developers",
+  "title": "JavaScript Workshop",
+  "description": "A practical JavaScript learning workshop",
   "category": "Technology",
-  "date": "2026-12-15T10:00:00",
+  "date": "2026-12-25T10:00:00",
   "location": "Dhaka",
-  "total_seats": 100,
-  "price": 500
+  "total_seats": 120,
+  "price": 400
 }
 ```
 
@@ -240,50 +242,199 @@ Success Response: `201 Created`
   "success": true,
   "message": "Event created successfully",
   "data": {
-    "id": 1,
-    "title": "React Developer Meetup",
-    "available_seats": 100
+    "id": 9,
+    "title": "JavaScript Workshop",
+    "description": "A practical JavaScript learning workshop",
+    "category": "Technology",
+    "date": "2026-12-25T04:00:00.000Z",
+    "location": "Dhaka",
+    "total_seats": 120,
+    "available_seats": 120,
+    "price": "400.00",
+    "organizer_id": 4,
+    "created_at": "2026-11-29T13:07:28.430Z",
+    "updated_at": "2026-11-29T13:07:28.430Z"
   }
 }
 ```
 
-#### 4. Get All Events
+### 4. Get All Events
 
-- **Method:** GET
-- **Endpoint:** `/events`
+- **Method:** `GET`
+- **Endpoint:** `http://localhost:4000/api/v1/events`
 - **Access:** Public
 
-Optional search query:
-
-```text
-GET /events?search=React
-```
-
-Success Response: `200 OK`
+**Success Response: `200 OK`**
 
 ```json
 {
   "success": true,
   "message": "Events retrieved successfully",
-  "data": []
+  "data": [
+    {
+      "id": 9,
+      "title": "JavaScript Workshop",
+      "description": "A practical JavaScript learning workshop",
+      "category": "Technology",
+      "date": "2026-12-25T04:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 120,
+      "available_seats": 120,
+      "price": "400.00",
+      "organizer_id": 4,
+      "created_at": "2026-11-29T13:07:28.430Z",
+      "updated_at": "2026-11-29T13:07:28.430Z"
+    },
+    {
+      "id": 8,
+      "title": "Node.js Developer Meetup",
+      "description": "A meetup for Node.js developers",
+      "category": "Technology",
+      "date": "2026-12-20T04:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 80,
+      "available_seats": 80,
+      "price": "300.00",
+      "organizer_id": 4,
+      "created_at": "2026-11-29T12:33:40.499Z",
+      "updated_at": "2026-11-29T12:33:40.499Z"
+    },
+    {
+      "id": 7,
+      "title": "Past Event Test",
+      "description": "Testing past event booking",
+      "category": "Technology",
+      "date": "2026-11-20T04:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 10,
+      "available_seats": 10,
+      "price": "100.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-29T09:57:34.459Z",
+      "updated_at": "2026-11-29T09:57:34.459Z"
+    },
+    {
+      "id": 4,
+      "title": "Node.js Developer Conference",
+      "description": "Explore Node.js, Express and backend development",
+      "category": "Technology",
+      "date": "2026-12-25T03:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 200,
+      "available_seats": 200,
+      "price": "800.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-28T11:20:52.069Z",
+      "updated_at": "2026-11-28T11:20:52.069Z"
+    },
+    {
+      "id": 3,
+      "title": "Node.js Developer Conference",
+      "description": "Explore Node.js, Express and backend development",
+      "category": "Technology",
+      "date": "2026-12-25T03:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 200,
+      "available_seats": 200,
+      "price": "800.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-28T11:20:47.846Z",
+      "updated_at": "2026-11-28T11:20:47.846Z"
+    },
+    {
+      "id": 2,
+      "title": "JavaScript Beginner Workshop",
+      "description": "Learn JavaScript fundamentals with practical coding sessions",
+      "category": "Workshop",
+      "date": "2026-12-20T05:00:00.000Z",
+      "location": "Chittagong",
+      "total_seats": 50,
+      "available_seats": 50,
+      "price": "300.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-28T11:20:38.682Z",
+      "updated_at": "2026-11-29T11:39:34.029Z"
+    },
+    {
+      "id": 1,
+      "title": "Updated React Developer Meetup",
+      "description": "A meetup for React developers",
+      "category": "Technology",
+      "date": "2026-12-15T04:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 120,
+      "available_seats": 112,
+      "price": "500.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-28T09:36:44.490Z",
+      "updated_at": "2026-11-29T09:51:33.676Z"
+    }
+  ]
 }
 ```
 
-#### 5. Get Single Event
+**Optional Search Query**
 
-- **Method:** GET
-- **Endpoint:** `/events/:id`
+- **Endpoint:** `http://localhost:4000/api/v1/events?search=React`
 - **Access:** Public
 
-Example:
+**Search Success Response: `200 OK`**
 
-```text
-GET /events/1
+```json
+{
+  "success": true,
+  "message": "Events retrieved successfully",
+  "data": [
+    {
+      "id": 1,
+      "title": "Updated React Developer Meetup",
+      "description": "A meetup for React developers",
+      "category": "Technology",
+      "date": "2026-12-15T04:00:00.000Z",
+      "location": "Dhaka",
+      "total_seats": 120,
+      "available_seats": 112,
+      "price": "500.00",
+      "organizer_id": 1,
+      "created_at": "2026-11-28T09:36:44.490Z",
+      "updated_at": "2026-11-29T09:51:33.676Z"
+    }
+  ]
+}
 ```
+### 5. Get Single Event
 
-Success Response: `200 OK`
+- **Method:** `GET`
+- **Endpoint:** `http://localhost:4000/api/v1/events/9`
+- **Access:** Public
 
-Returns event details, including organizer information.
+**Success Response: `200 OK`**
+
+```json
+{
+  "success": true,
+  "message": "Event retrieved successfully",
+  "data": {
+    "id": 9,
+    "title": "JavaScript Workshop",
+    "description": "A practical JavaScript learning workshop",
+    "category": "Technology",
+    "date": "2026-12-25T04:00:00.000Z",
+    "location": "Dhaka",
+    "total_seats": 120,
+    "available_seats": 120,
+    "price": "400.00",
+    "organizer_id": 4,
+    "created_at": "2026-11-29T13:07:28.430Z",
+    "updated_at": "2026-11-29T13:07:28.430Z",
+    "organizer": {
+      "id": 4,
+      "name": "tanjim",
+      "email": "tanjim@eventhive.com"
+    }
+  }
+}
+```
 
 #### 6. Update Event
 
