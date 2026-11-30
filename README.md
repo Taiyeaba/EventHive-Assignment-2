@@ -10,7 +10,7 @@ It provides secure authentication, role-based authorization, event management, t
 
 ## Live Deployment
 
-**Live Backend URL:** `Will be added after deployment`
+**Live Backend URL:** `https://deploy-olive-phi-50.vercel.app/`
 
 ## Technologies Used
 
