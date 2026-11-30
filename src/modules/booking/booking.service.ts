@@ -25,8 +25,8 @@ const createBooking = async (
 
     // 2. Validate tickets
     if (
-      !Number.isInteger(payload.tickets_booked) ||
-      payload.tickets_booked <= 0
+      !Number.isInteger(payload.tickets) ||
+     payload.tickets <= 0
     ) {
       throw new AppError(400, "Tickets must be a positive integer");
     }
@@ -57,13 +57,13 @@ const createBooking = async (
     }
 
     // 6. Check available seats
-    if (Number(event.available_seats) < payload.tickets_booked) {
+    if (Number(event.available_seats) < payload.tickets) {
       throw new AppError(400, "Not enough available seats");
     }
 
     // 7. Calculate total price
     const totalPrice =
-      Number(event.price) * payload.tickets_booked;
+      Number(event.price) * payload.tickets;
 
     // 8. Decrease available seats
     await client.query(
@@ -71,7 +71,7 @@ const createBooking = async (
        SET available_seats = available_seats - $1,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $2`,
-      [payload.tickets_booked, payload.event_id],
+      [payload.tickets, payload.event_id],
     );
 
     // 9. Insert booking
@@ -88,7 +88,7 @@ const createBooking = async (
       [
         payload.event_id,
         attendeeId,
-        payload.tickets_booked,
+       payload.tickets,
         totalPrice,
       ],
     );

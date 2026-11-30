@@ -436,127 +436,178 @@ Success Response: `201 Created`
 }
 ```
 
-#### 6. Update Event
+### 6. Update Event
 
-- **Method:** PATCH
-- **Endpoint:** `/events/:id`
-- **Access:** Event owner (Organizer) only
+- **Method:** `PATCH`
+- **Endpoint:** `http://localhost:4000/api/v1/events/9`
+- **Access:** Organizer only (Event owner)
 
-Request Header:
+**Request Headers:**
 
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
+```http
+Authorization: Bearer <organizer_token>
+Content-Type: application/json
 ```
 
-Request Body (example):
+**Request Body:**
 
 ```json
 {
-  "title": "Updated React Developer Meetup",
-  "total_seats": 120,
-  "price": 600
+  "title": "Updated JavaScript Workshop"
 }
 ```
 
-Only the allowed event fields can be updated.
-
-Success Response: `200 OK`
-
-#### 7. Delete Event
-
-- **Method:** DELETE
-- **Endpoint:** `/events/:id`
-- **Access:** Event owner (Organizer) only
-
-Request Header:
-
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
-```
-
-Events with confirmed bookings cannot be deleted.
-
-Success Response: `200 OK`
-
----
-
-### Bookings
-
-#### 8. Book Event Tickets
-
-- **Method:** POST
-- **Endpoint:** `/bookings`
-- **Access:** Authenticated users
-
-Request Header:
-
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
-```
-
-Request Body:
+**Success Response: `200 OK`**
 
 ```json
 {
-  "event_id": 1,
+  "success": true,
+  "message": "Event updated successfully",
+  "data": {
+    "id": 9,
+    "title": "Updated JavaScript Workshop",
+    "description": "A practical JavaScript learning workshop",
+    "category": "Technology",
+    "date": "2026-12-25T04:00:00.000Z",
+    "location": "Dhaka",
+    "total_seats": 120,
+    "available_seats": 120,
+    "price": "400.00",
+    "organizer_id": 4,
+    "created_at": "2026-11-29T13:07:28.430Z",
+    "updated_at": "2026-11-29T22:01:27.171Z"
+  }
+}
+```
+### 7. Delete Event
+
+- **Method:** `DELETE`
+- **Endpoint:** `http://localhost:4000/api/v1/events/8`
+- **Access:** Organizer only (Event owner)
+
+**Request Headers:**
+
+```http
+Authorization: Bearer <organizer_token>
+```
+
+**Success Response: `200 OK`**
+
+```json
+{
+  "success": true,
+  "message": "Event deleted successfully",
+  "data": null
+}
+```
+
+
+
+### 8. Book Tickets
+
+- **Method:** `POST`
+- **Endpoint:** `http://localhost:4000/api/v1/bookings`
+- **Access:** Authenticated Users (Attendee or Organizer)
+
+**Request Headers:**
+
+```http
+Authorization: Bearer <attendee_token>
+Content-Type: application/json
+```
+
+**Request Body:**
+
+```json
+{
+  "event_id": 9,
   "tickets": 2
 }
 ```
 
-Success Response: `201 Created`
+**Success Response: `201 Created`**
 
 ```json
 {
   "success": true,
   "message": "Tickets booked successfully",
   "data": {
-    "id": 1,
-    "event_id": 1,
-    "tickets": 2,
-    "status": "confirmed"
+    "id": 10,
+    "event_id": 9,
+    "attendee_id": 7,
+    "tickets_booked": 2,
+    "total_price": "800.00",
+    "status": "confirmed",
+    "created_at": "2026-11-29T22:15:40.259Z",
+    "updated_at": "2026-11-29T22:15:40.259Z"
   }
 }
 ```
 
-#### 9. Get My Bookings
+### 9. Get My Bookings
 
 - **Method:** GET
-- **Endpoint:** `/bookings`
-- **Access:** Authenticated users
+- **Endpoint:** `http://localhost:4000/api/v1/bookings`
+- **Access:** Authenticated users only
 
-Request Header:
-
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
+**Example Request:**
+```http
+GET /api/v1/bookings
 ```
 
-Returns only the authenticated user's bookings, including event information.
+**Success Response:** `200 OK`
 
-Success Response: `200 OK`
+```json
+{
+  "success": true,
+  "message": "Bookings retrieved successfully",
+  "data": [
+    {
+      "id": 10,
+      "event": {
+        "id": 9,
+        "title": "Updated JavaScript Workshop",
+        "date": "2026-12-25T10:00:00",
+        "location": "Dhaka"
+      },
+      "tickets_booked": 2,
+      "total_price": "800.00",
+      "status": "confirmed",
+      "created_at": "2026-11-29T22:15:40.259Z"
+    }
+  ]
+}
+```
 
-#### 10. Cancel Booking
+### 10. Cancel Booking
 
 - **Method:** PATCH
-- **Endpoint:** `/bookings/:id/cancel`
-- **Access:** Booking owner only
+- **Endpoint:** `http://localhost:4000/api/v1/bookings/10/cancel`
+- **Access:** Authenticated booking owner only
 
-Request Header:
-
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
+**Example Request:**
+```http
+PATCH /api/v1/bookings/10/cancel
 ```
 
-Example:
+**Success Response:** `200 OK`
 
-```text
-PATCH /bookings/1/cancel
+```json
+{
+  "success": true,
+  "message": "Booking cancelled successfully",
+  "data": {
+    "id": 10,
+    "event_id": 9,
+    "attendee_id": 7,
+    "tickets_booked": 2,
+    "total_price": "800.00",
+    "status": "cancelled",
+    "created_at": "2026-11-29T22:15:40.259Z",
+    "updated_at": "2026-11-29T22:20:40.943Z"
+  }
+}
 ```
-
-A cancelled booking restores the event's available seats.
-
-Success Response: `200 OK`
-
----
 
 ## Authentication and Authorization
 
