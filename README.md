@@ -10,7 +10,7 @@ It provides secure authentication, role-based authorization, event management, t
 
 ## Live Deployment
 
-**Live Backend URL:** `https://deploy-olive-phi-50.vercel.app/`
+🌐 **Live Demo:** [Click Here](https://deploy-olive-phi-50.vercel.app/)
 
 ## Technologies Used
 
@@ -660,7 +660,7 @@ Database operations use parameterized SQL queries. Booking and cancellation oper
 
 ## GitHub Repository
 
-**Repository URL:** `Will be added later`
+💻 **GitHub Repository:** [Click Here](https://github.com/Taiyeaba/EventHive-Assignment-2.git)
 
 ---
 
