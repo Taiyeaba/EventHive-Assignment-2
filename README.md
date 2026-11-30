@@ -656,7 +656,8 @@ Database operations use parameterized SQL queries. Booking and cancellation oper
 
 ## Interview Video
 
-**Interview Video Link:** `Will be added later`
+**Interview Video Link:** [Click Here](https://drive.google.com/file/d/1Qw0TYsvAmZGRNI8gh1eP1IvuvzBvdBB6/view?usp=drive_link)
+
 
 ## GitHub Repository
 
