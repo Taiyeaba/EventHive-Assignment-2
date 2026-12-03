@@ -16,17 +16,20 @@ const createBooking = async (
     await client.query("BEGIN");
 
     // 1. Validate event ID
-    if (
-      !Number.isInteger(payload.event_id) ||
-      payload.event_id <= 0
-    ) {
-      throw new AppError(400, "Invalid event ID");
-    }
+ // 1. Validate event ID
+if (
+  !Number.isInteger(payload.event_id) ||
+  payload.event_id <= 0
+) {
+  throw new AppError(400, "Invalid event ID");
+}
+
+
 
     // 2. Validate tickets
     if (
-      !Number.isInteger(payload.tickets) ||
-     payload.tickets <= 0
+      !Number.isInteger(payload.tickets_booked) ||
+     payload.tickets_booked <= 0
     ) {
       throw new AppError(400, "Tickets must be a positive integer");
     }
@@ -57,22 +60,27 @@ const createBooking = async (
     }
 
     // 6. Check available seats
-    if (Number(event.available_seats) < payload.tickets) {
+    if (Number(event.available_seats) < payload.tickets_booked) {
       throw new AppError(400, "Not enough available seats");
     }
 
     // 7. Calculate total price
     const totalPrice =
-      Number(event.price) * payload.tickets;
+      Number(event.price) * payload.tickets_booked;
 
     // 8. Decrease available seats
-    await client.query(
-      `UPDATE events
-       SET available_seats = available_seats - $1,
-           updated_at = CURRENT_TIMESTAMP
-       WHERE id = $2`,
-      [payload.tickets, payload.event_id],
-    );
+const seatUpdateResult = await client.query(
+  `UPDATE events
+   SET available_seats = available_seats - $1,
+       updated_at = CURRENT_TIMESTAMP
+   WHERE id = $2
+   RETURNING id, available_seats`,
+  [payload.tickets_booked, payload.event_id],
+);
+
+if (seatUpdateResult.rowCount !== 1) {
+  throw new AppError(500, "Failed to update available seats");
+}
 
     // 9. Insert booking
     const bookingResult = await client.query<IBooking>(
@@ -88,7 +96,7 @@ const createBooking = async (
       [
         payload.event_id,
         attendeeId,
-       payload.tickets,
+       payload.tickets_booked,
         totalPrice,
       ],
     );

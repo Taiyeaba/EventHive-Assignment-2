@@ -1,9 +1,14 @@
 
 export type BookingStatus = "confirmed" | "cancelled";
 
+// export interface ICreateBookingPayload {
+//   event_id: number;
+//   tickets: number;
+// }
+
 export interface ICreateBookingPayload {
   event_id: number;
-  tickets: number;
+  tickets_booked: number;
 }
 
 export interface IBooking {
